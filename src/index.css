@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-black text-gray-100 font-sans;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Button Styles - Red Theme */
+  .btn-primary {
+    @apply bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-semibold py-3 px-8 rounded-xl shadow-lg shadow-red-900/50 hover:shadow-xl hover:shadow-red-900/70 transition-all duration-300 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-900 hover:bg-gray-800 text-red-500 border-2 border-red-600 font-semibold py-3 px-8 rounded-xl transition-all duration-300 active:scale-95 shadow-md shadow-red-900/30;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-red-900/20 text-gray-300 hover:text-red-500 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+
+  /* Card Styles - Dark with Red Accents */
+  .card {
+    @apply bg-gradient-to-br from-gray-900 to-black rounded-2xl shadow-2xl shadow-red-900/20 p-8 transition-all duration-300 hover:shadow-red-900/40 border border-red-900/30;
+  }
+
+  .card-compact {
+    @apply bg-gray-900 rounded-xl shadow-lg shadow-red-900/10 p-6 border border-red-900/20;
+  }
+
+  /* Input Styles */
+  .input {
+    @apply w-full px-4 py-3 bg-gray-900 border-2 border-red-900/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all duration-200 text-white placeholder-gray-500;
+  }
+
+  .input-error {
+    @apply border-red-500 focus:ring-red-500;
+  }
+
+  /* Badge Styles - Red Theme */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-red-900/30 text-red-400 border border-red-600/50;
+  }
+
+  .badge-primary {
+    @apply bg-red-900/40 text-red-300 border border-red-600/60;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-900/30 text-yellow-400 border border-yellow-600/50;
+  }
+
+  /* Gradient Backgrounds - Red/Black Theme */
+  .gradient-primary {
+    @apply bg-gradient-to-br from-red-600 via-red-700 to-red-900;
+  }
+
+  .gradient-accent {
+    @apply bg-gradient-to-br from-red-500 via-red-600 to-pink-700;
+  }
+
+  .gradient-hero {
+    @apply bg-gradient-to-br from-red-600 via-red-900 to-black;
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+  }
+  
+  .gradient-dark {
+    @apply bg-gradient-to-br from-gray-900 via-black to-red-950;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-red-500 to-red-700;
+  }
+  
+  .text-gradient-animated {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-red-400 via-red-600 to-pink-600;
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .glow-red {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.5), 0 0 40px rgba(220, 38, 38, 0.3);
+  }
+  
+  .hover-glow-red:hover {
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.6), 0 0 60px rgba(220, 38, 38, 0.4);
+  }
+}
+
+/* Keyframe Animations */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Custom Scrollbar - Red Theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-red-900 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-red-700;
+}
+
+/* Selection Color */
+::selection {
+  @apply bg-red-600 text-white;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500 dark:bg-gray-500;
+}
